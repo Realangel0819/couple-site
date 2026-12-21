@@ -63,7 +63,7 @@ export default function Chat() {
   if (!me) {
     return (
       <section className="empty">
-        <Penguin size={90} wave />
+        <Penguin size={120} wave />
         <p>이 기기에서 쓰는 사람은 누구인가요?</p>
         <div className="row">
           <button className="btn primary" onClick={() => pickMe(NAME_A)}>{NAME_A}</button>
@@ -84,7 +84,7 @@ export default function Chat() {
         {!messages && <p className="muted center">불러오는 중… 🐧</p>}
         {messages && messages.length === 0 && (
           <div className="empty">
-            <Penguin size={80} />
+            <Penguin size={110} />
             <p>첫 메시지를 남겨보세요!{aiEnabled && <><br />펭귄에게 데이트 코스를 물어봐도 좋아요 🐧</>}</p>
           </div>
         )}
@@ -94,7 +94,7 @@ export default function Chat() {
           return (
             <div key={m.id} className={`msg ${mine ? 'mine' : ''} ${bot ? 'bot' : ''}`}>
               {!mine && (
-                <div className="msg-avatar">{bot ? <Penguin size={34} scarf="#bde0fe" /> : <span>{m.author.slice(0, 1)}</span>}</div>
+                <div className="msg-avatar">{bot ? <Penguin face size={36} /> : <span>{m.author.slice(0, 1)}</span>}</div>
               )}
               <div className="msg-col">
                 {!mine && <span className="msg-author">{m.author}</span>}
@@ -106,7 +106,7 @@ export default function Chat() {
         })}
         {sending && askAI && aiEnabled && (
           <div className="msg bot">
-            <div className="msg-avatar"><Penguin size={34} scarf="#bde0fe" wave /></div>
+            <div className="msg-avatar"><Penguin face size={36} className="penguin-wave" /></div>
             <div className="msg-col"><div className="bubble typing">펭귄이 생각 중… 🐧💭</div></div>
           </div>
         )}

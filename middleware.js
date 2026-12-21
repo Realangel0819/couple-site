@@ -16,5 +16,5 @@ export async function middleware(req) {
 
 export const config = {
   // 로그인 페이지/로그인 API/정적 파일은 제외
-  matcher: ['/((?!login|api/login|_next/static|_next/image|favicon.ico|icon.svg).*)'],
+  matcher: ['/((?!login|api/login|_next/static|_next/image|favicon.ico|icon.png|apple-icon.png|penguin).*)'],
 };

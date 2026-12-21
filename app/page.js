@@ -6,8 +6,8 @@ import Bingo from '@/components/Bingo';
 import Chat from '@/components/Chat';
 
 const TABS = [
-  { key: 'dates', label: '데이트', icon: '📸' },
   { key: 'bingo', label: '빙고', icon: '🎯' },
+  { key: 'dates', label: '데이트', icon: '📸' },
   { key: 'chat', label: '대화', icon: '💬' },
 ];
 
@@ -22,17 +22,14 @@ function dDay() {
 }
 
 export default function Home() {
-  const [tab, setTab] = useState('dates');
+  const [tab, setTab] = useState('bingo'); // 첫 화면: 새해 목표 빙고
   const [days, setDays] = useState(null);
 
   useEffect(() => {
     setDays(dDay());
-    const saved = localStorage.getItem('couple_tab');
-    if (TABS.some((t) => t.key === saved)) setTab(saved);
   }, []);
   const choose = (k) => {
     setTab(k);
-    localStorage.setItem('couple_tab', k);
     window.scrollTo({ top: 0 });
   };
 
@@ -49,7 +46,7 @@ export default function Home() {
     <div className="app">
       <header className="hero">
         <button className="logout" onClick={logout} aria-label="로그아웃">🚪</button>
-        <PenguinCouple size={64} />
+        <PenguinCouple size={86} />
         <h1>{a && b ? `${a} 💕 ${b}` : '우리의 펭귄 다이어리'}</h1>
         {days !== null && days > 0 && <p className="dday">함께한 지 <b>{days.toLocaleString()}</b>일째</p>}
       </header>

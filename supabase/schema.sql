@@ -7,6 +7,7 @@ create table if not exists public.dates (
   place       text not null default '',
   activity    text not null default '',
   memo        text not null default '',
+  photos      text[] not null default '{}',
   created_at  timestamptz not null default now(),
   updated_at  timestamptz not null default now()
 );
@@ -38,3 +39,8 @@ create table if not exists public.messages (
 );
 create index if not exists messages_created_idx on public.messages (created_at desc);
 alter table public.messages enable row level security;
+
+-- 5) 데이트 사진 저장소 (비공개)
+insert into storage.buckets (id, name, public)
+values ('photos', 'photos', false)
+on conflict (id) do nothing;

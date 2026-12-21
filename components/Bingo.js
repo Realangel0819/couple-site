@@ -3,6 +3,7 @@ import { useCallback, useMemo, useState } from 'react';
 import { api, usePolling } from '@/lib/api';
 import Modal from './Modal';
 import Penguin from './Penguin';
+import { goalYear } from '@/lib/year';
 
 // 가로 5줄 + 세로 5줄 + 대각선 2줄
 const LINES = [
@@ -13,7 +14,7 @@ const LINES = [
 ];
 
 export default function Bingo() {
-  const [year, setYear] = useState(new Date().getFullYear());
+  const [year, setYear] = useState(goalYear);
   const [cells, setCells] = useState(null);
   const [editMode, setEditMode] = useState(false);
   const [editing, setEditing] = useState(null); // idx
@@ -91,9 +92,9 @@ export default function Bingo() {
       <div className="bingo-status">
         {completed.length > 0 ? (
           <div className="bingo-banner">
-            <Penguin size={44} wave />
+            <Penguin size={48} wave />
             <b>빙고 {completed.length}줄 완성! 🎉</b>
-            <Penguin size={44} scarf="#a0c4ff" flip />
+            <Penguin size={48} flip />
           </div>
         ) : (
           <span className="muted small">달성 {doneCount} / 25</span>
@@ -111,7 +112,7 @@ export default function Bingo() {
               onClick={() => onCell(i)}
             >
               <span className="cell-text">{c.text || '＋'}</span>
-              {c.done && <span className="stamp">🐧</span>}
+              {c.done && <span className="stamp"><Penguin face size={22} /></span>}
             </button>
           ))}
         </div>

@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import Anthropic from '@anthropic-ai/sdk';
 import { db } from '@/lib/supabase';
+import { goalYear } from '@/lib/year';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
@@ -40,7 +41,7 @@ export async function POST(req) {
 }
 
 async function askPenguin(supa) {
-  const year = new Date().getFullYear();
+  const year = goalYear();
   const [msgs, dates, bingo] = await Promise.all([
     supa.from('messages').select('author,role,content').order('created_at', { ascending: false }).limit(20),
     supa.from('dates').select('date,place,activity').order('date', { ascending: false }).limit(15),

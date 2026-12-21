@@ -1,10 +1,11 @@
 import { NextResponse } from 'next/server';
 import { db } from '@/lib/supabase';
+import { goalYear } from '@/lib/year';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET(req) {
-  const year = parseInt(req.nextUrl.searchParams.get('year'), 10) || new Date().getFullYear();
+  const year = parseInt(req.nextUrl.searchParams.get('year'), 10) || goalYear();
   const { data, error } = await db().from('bingo_cells').select('idx,text,done').eq('year', year);
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
   const cells = Array.from({ length: 25 }, (_, i) => ({ idx: i, text: '', done: false }));
