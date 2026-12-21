@@ -4,6 +4,7 @@ import { PenguinCouple } from '@/components/Penguin';
 
 export default function LoginPage() {
   const [password, setPassword] = useState('');
+  const [remember, setRemember] = useState(true);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -14,7 +15,7 @@ export default function LoginPage() {
     const res = await fetch('/api/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ password }),
+      body: JSON.stringify({ password, remember }),
     });
     if (res.ok) {
       window.location.href = '/';
@@ -38,6 +39,10 @@ export default function LoginPage() {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
         />
+        <label className="remember">
+          <input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} />
+          자동 로그인 <span className="muted small">(공용 기기에서는 해제)</span>
+        </label>
         {error && <p className="error">{error}</p>}
         <button className="btn primary block" disabled={loading || !password}>
           {loading ? '확인 중…' : '들어가기 💕'}

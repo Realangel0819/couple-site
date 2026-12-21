@@ -22,7 +22,7 @@ function dDay() {
 }
 
 export default function Home() {
-  const [tab, setTab] = useState('bingo'); // 첫 화면: 새해 목표 빙고
+  const [tab, setTab] = useState('dates'); // 첫 화면: 데이트목록
   const [days, setDays] = useState(null);
 
   useEffect(() => {
