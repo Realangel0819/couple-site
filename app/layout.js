@@ -1,7 +1,7 @@
 import './globals.css';
 
 export const metadata = {
-  title: '우리의 펭귄 다이어리 🐧💕',
+  title: '우리의 펭규 다이어리 🐧💕',
   description: '둘만의 데이트 기록과 새해 목표 빙고',
 };
 

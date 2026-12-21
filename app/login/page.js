@@ -29,7 +29,7 @@ export default function LoginPage() {
     <main className="login-wrap">
       <form className="login-card" onSubmit={submit}>
         <PenguinCouple size={110} />
-        <h1>우리의 펭귄 다이어리</h1>
+        <h1>우리의 펭규 다이어리</h1>
         <p className="muted">둘만 아는 비밀번호를 입력해주세요 🔐</p>
         <input
           type="password"

@@ -47,7 +47,7 @@ export default function Home() {
       <header className="hero">
         <button className="logout" onClick={logout} aria-label="로그아웃">🚪</button>
         <PenguinCouple size={86} />
-        <h1>{a && b ? `${a} 💕 ${b}` : '우리의 펭귄 다이어리'}</h1>
+        <h1>{a && b ? `${a} 💕 ${b}` : '우리의 펭규 다이어리'}</h1>
         {days !== null && days > 0 && <p className="dday">함께한 지 <b>{days.toLocaleString()}</b>일째</p>}
       </header>
 
