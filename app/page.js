@@ -6,9 +6,9 @@ import Bingo from '@/components/Bingo';
 import Chat from '@/components/Chat';
 
 const TABS = [
-  { key: 'bingo', label: '빙고', icon: '🎯' },
   { key: 'dates', label: '데이트', icon: '📸' },
   { key: 'chat', label: '대화', icon: '💬' },
+  { key: 'bingo', label: '빙고', icon: '🎯' },
 ];
 
 function dDay() {
